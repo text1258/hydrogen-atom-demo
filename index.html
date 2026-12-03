@@ -283,7 +283,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000); last=now;
 function init(){resize(); state=build(1,0,"s",NPTS); setPanel(state);
   if(VIDEO){ for(const s of TOUR) build(...s,NPTS); window.__ready=true; window.__renderAt(0); }
   else requestAnimationFrame(loop);}
-addEventListener("resize",()=>{resize(); shownKey=""; setPanel(touring?tourAt(performance.now()/1000-tour0).show:state);});
+addEventListener("resize",()=>{if(!state)return; resize(); shownKey=""; setPanel(touring?tourAt(performance.now()/1000-tour0).show:state);});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(init);
 </script>
 </body>
